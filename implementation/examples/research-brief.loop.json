@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "research-brief",
+  "objective": "Produce a concise, sourced brief answering one focused question.",
+  "budgets": {
+    "max_iterations": 3,
+    "max_minutes": 15,
+    "max_cost_usd": 2.0
+  },
+  "roles": {
+    "producer": {
+      "instructions": "Research the question and draft a brief. Separate facts from inference and cite sources next to supported claims.",
+      "allowed_tools": [
+        "web_search",
+        "read_web_page",
+        "write_draft"
+      ]
+    },
+    "verifier": {
+      "instructions": "Independently check source quality, claim support, uncertainty, and adherence to the requested scope.",
+      "allowed_tools": [
+        "web_search",
+        "read_web_page",
+        "read_draft"
+      ]
+    }
+  },
+  "acceptance_criteria": [
+    "Every material factual claim has a directly supporting source.",
+    "Sources are current enough for the question and include publication dates when relevant.",
+    "Conflicting evidence and uncertainty are stated explicitly.",
+    "The brief answers the question and ends with practical next steps."
+  ],
+  "stop_conditions": [
+    "The verifier approves every acceptance criterion.",
+    "Any budget is exhausted.",
+    "Required evidence cannot be accessed.",
+    "Human review rejects the artifact."
+  ],
+  "approval_gates": [
+    {
+      "before": "publish_artifact",
+      "required": true,
+      "reason": "A human must review the brief before it leaves the workspace."
+    }
+  ],
+  "state": {
+    "store": "local_jsonl",
+    "path": ".loop-state/research-brief.jsonl",
+    "redact_secrets": true
+  }
+}
+
